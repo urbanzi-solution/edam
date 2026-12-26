@@ -18,8 +18,6 @@ export default function sitemap() {
       url: `${baseUrl}/services`,
       lastModified: new Date(),
     },
-
-    // ✅ Service sub-pages
     {
       url: `${baseUrl}/services/construction`,
       lastModified: new Date(),
@@ -42,6 +40,14 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/services/renovation`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${baseUrl}/terms-of-service`,
       lastModified: new Date(),
     },
   ];

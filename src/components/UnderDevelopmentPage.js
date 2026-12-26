@@ -20,7 +20,7 @@ export default function UnderDevelopmentPage() {
           </a>
 
           <a
-            href="https://wa.me/9188330605"
+            href="https://wa.me/919188330605"
             target="_blank"
             rel="noopener noreferrer"
             className="border border-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-black transition"

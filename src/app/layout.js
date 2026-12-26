@@ -2,10 +2,16 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const SITE_URL = "https://www.edamdesignstudio.com";
+
 export const metadata = {
-  title: "EDAM | Interior Design & Visualization Studio",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Interior Designers in Trivandrum | Interior Decorator – EDAM",
+    template: "%s | EDAM",
+  },
   description:
-    "EDAM is a professional interior design and architectural visualization studio delivering residential and commercial projects with precision and creativity.",
+    "Interior designers in Trivandrum for home interiors, renovation and decoration. See your home in 3D before work starts. Book a free consultation.",
 
   icons: {
     icon: [
@@ -17,14 +23,28 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "EDAM | Interior Design Studio",
+    title: "Interior Designers in Trivandrum | Interior Decorator – EDAM",
     description:
-      "Professional interior design, 3D visualization, and execution services.",
-    images: ["/og-image.jpg"],
+      "Interior designers in Trivandrum for home interiors, renovation and decoration. See your home in 3D before work starts. Book a free consultation.",
+    url: SITE_URL,
+    siteName: "EDAM Design Studio",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "EDAM — Interior Designers and Interior Decorators in Trivandrum",
+      },
+    ],
   },
 
   twitter: {
     card: "summary_large_image",
+    title: "Interior Designers in Trivandrum | Interior Decorator – EDAM",
+    description:
+      "Interior designers in Trivandrum for home interiors, renovation and decoration. See your home in 3D before work starts.",
     images: ["/og-image.jpg"],
   },
 
@@ -32,49 +52,83 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  // ✅ Organization Schema
-  const organizationSchema = {
+  const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "EDAM",
-    url: "https://yourwebsite.com",
-    logo: "https://yourwebsite.com/logo.png",
+    "@type": "HomeAndConstructionBusiness",
+    "@id": `${SITE_URL}/#organization`,
+    name: "EDAM Design Studio",
+    alternateName: "EDAM",
+    description:
+      "Interior designers and interior decorators in Trivandrum offering home interiors, decoration, 3D visualisation, renovation, MEP and construction coordination from first sketch to handover.",
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
+    image: `${SITE_URL}/og-image.jpg`,
+    email: "edamdesignstudio.eds@gmail.com",
+    telephone: "+91-89212-77670",
+    priceRange: "₹₹",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Vattiyoorkkav Puliyarakkonam Rd, Puliyarakonam, Vilappil",
+      addressLocality: "Thiruvananthapuram",
+      addressRegion: "Kerala",
+      postalCode: "695573",
+      addressCountry: "IN",
+    },
+    areaServed: [
+      "Thiruvananthapuram",
+      "Trivandrum",
+      "Pattom",
+      "Kazhakuttom",
+      "Technopark",
+      "Kowdiar",
+      "Vazhuthacaud",
+      "Vattiyoorkavu",
+      "Thiruvallam",
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+91-89212-77670",
+        contactType: "customer service",
+        areaServed: "IN",
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: "+91-91883-30605",
+        contactType: "sales",
+        areaServed: "IN",
+      },
+    ],
     sameAs: [
-      "https://instagram.com/yourprofile",
+      "https://www.instagram.com/edam.designstudio?igsh=MTI5cGMwMTZud2Y2YQ==",
+      "https://www.facebook.com/share/14ghUf41Qsw/?mibextid=wwXIfr",
     ],
   };
 
-  // ✅ Website Schema
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "EDAM",
-    url: "https://yourwebsite.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://yourwebsite.com/?s={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    name: "EDAM Design Studio",
+    url: SITE_URL,
   };
 
   return (
     <html lang="en">
-     <head>
-      <meta
-        name="google-site-verification"
-        content="6Nd0tQEoZG-TidhASuLmi_lDfu-0_5P65ONtSEniSmo"
-      />
-    </head>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="6Nd0tQEoZG-TidhASuLmi_lDfu-0_5P65ONtSEniSmo"
+        />
+      </head>
       <body className="bg-black">
         <Navbar />
         {children}
         <Footer />
 
-        {/* ✅ Site-wide Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(localBusinessSchema),
           }}
         />
 

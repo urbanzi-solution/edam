@@ -71,9 +71,10 @@ export default function Navbar() {
 
             {/* WhatsApp */}
             <a
-              href="https://wa.me/9188330605"
+              href="https://wa.me/919188330605"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="WhatsApp EDAM"
               className="flex items-center justify-center bg-white/10 hover:bg-[#1ebe5d] text-white p-2.5 md:p-3 rounded-full transition-all duration-300 hover:scale-110 shrink-0"
             >
               <FaWhatsapp size={16} />
